@@ -13,7 +13,7 @@
       if (!f.name.value.trim()) return (err.textContent = 'Escribe tu nombre.');
       if (digits.length < 10) return (err.textContent = 'Escribe tu WhatsApp a 10 dígitos.');
       if (!f.business_type.value.trim()) return (err.textContent = 'Escribe el nombre o tipo de tu negocio.');
-      if (!f.need.value.trim()) return (err.textContent = 'Cuéntanos qué te gustaría resolver.');
+      if (!f.need.value.trim()) return (err.textContent = f.need.getAttribute('data-msg') || 'Cuéntanos qué te gustaría resolver.');
       if (!f.consent.checked) return (err.textContent = 'Necesitamos tu autorización para contactarte.');
       var payload = {
         workspace_id: WORKSPACE,
@@ -21,7 +21,7 @@
         phone: f.phone.value.trim(),
         email: f.email && f.email.value.trim() ? f.email.value.trim() : undefined,
         business_type: f.business_type.value.trim().slice(0, 120),
-        need: f.need.value.trim().slice(0, 500),
+        need: ((f.need.getAttribute('data-prefix') || '') + f.need.value.trim()).slice(0, 500),
         niche: form.getAttribute('data-niche'),
         consent: true,
         source_page: location.pathname,
